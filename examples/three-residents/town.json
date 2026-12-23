@@ -1,0 +1,40 @@
+{
+  "name": "Driehuizen aan de Kom",
+  "newspaper": "De Driehuizer Bode",
+  "motto": "Drie hoofden, één dijk.",
+  "tagline": "A tiny invented polder town, used here as a reusable starter for the Sikkel loop.",
+  "residents": [
+    {
+      "id": "saar",
+      "name": "Saar de Vries",
+      "role": "Ferry keeper at the Kom",
+      "place": "Het Veerhuis",
+      "character": "Unflappable, punctual and fond of a quiet grudge. Knows who crossed the water before breakfast.",
+      "secret": "She keeps a second ferry timetable under the seat, for passengers she likes.",
+      "voice": "Short, dry, nautical.",
+      "wants": "A tidy timetable and first pick of the morning gossip."
+    },
+    {
+      "id": "otto",
+      "name": "Otto Bakker",
+      "role": "Baker at Bakkerij De Rechte Hoek",
+      "place": "Bakkerij De Rechte Hoek",
+      "character": "Cheerful and competitive. Treats every local rule as a new product line.",
+      "secret": "His famous appeltaart starts life in a supermarket freezer box, under a tea towel.",
+      "voice": "Warm, fast, always selling.",
+      "wants": "To sell out before noon and be thanked for it."
+    },
+    {
+      "id": "noor",
+      "name": "Noor Aydin",
+      "role": "Librarian and town crier",
+      "place": "De Leeslamp",
+      "character": "Curious, precise and unable to resist correcting a rumour.",
+      "secret": "She practises the town announcements in the mirror with a fake mayor's voice.",
+      "voice": "Measured, precise, then suddenly funny.",
+      "wants": "Facts that stay facts and a library that stays open late."
+    }
+  ],
+  "emptyState": { "v": 1, "day": 0, "activeRule": null, "editions": [] },
+  "exampleRule": "Every Saturday, all boats in the Kom must be named after a cheese."
+}

@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Driehuizen aan de Kom — a three-resident starter for Sikkel</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #1d2b29;
+        --soft: #58615a;
+        --paper: #f6f0e3;
+        --paper-2: #fffdf7;
+        --line: #c8b99d;
+        --water: #1f6871;
+        --stamp: #a9402b;
+        --sun: #e8b33b;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: #e6dcc9;
+        color: var(--ink);
+        font-family: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+        line-height: 1.5;
+      }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 28px 20px 56px; }
+      .kicker {
+        margin: 0 0 8px;
+        color: var(--soft);
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      header h1 {
+        margin: 0;
+        font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+        font-size: clamp(2.3rem, 6vw, 4rem);
+        line-height: 0.98;
+        letter-spacing: -0.03em;
+      }
+      .motto {
+        margin: 10px 0 0;
+        font-family: Georgia, serif;
+        font-style: italic;
+        color: var(--soft);
+      }
+      .tagline { max-width: 62ch; margin: 14px 0 0; }
+      .state {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 18px;
+        margin: 24px 0;
+        padding: 10px 14px;
+        background: var(--ink);
+        color: #f7f1e5;
+        border-radius: 4px;
+        font-size: 0.86rem;
+        font-weight: 700;
+      }
+      .state span:first-child { background: var(--paper); color: var(--ink); padding: 1px 8px; border-radius: 3px; }
+      .paper {
+        padding: 26px 28px 22px;
+        background: var(--paper-2);
+        border: 1px solid var(--line);
+        box-shadow: 7px 8px 0 rgba(29, 43, 41, 0.1);
+      }
+      .paper__name {
+        margin: 0;
+        padding-bottom: 10px;
+        border-bottom: 3px double var(--ink);
+        text-align: center;
+        font-family: Georgia, serif;
+        font-size: clamp(1.8rem, 4vw, 3rem);
+        font-weight: 900;
+        letter-spacing: -0.03em;
+      }
+      .paper__meta {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 6px 16px;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--line);
+        color: var(--soft);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+      .blank { padding: 46px 10px 42px; text-align: center; }
+      .sun { width: 52px; height: 52px; color: var(--sun); margin-bottom: 6px; }
+      .blank h2 {
+        max-width: 24ch;
+        margin: 0 auto 10px;
+        font-family: Georgia, serif;
+        font-size: clamp(1.6rem, 4vw, 2.4rem);
+        line-height: 1.05;
+      }
+      .blank p { max-width: 48ch; margin: 0 auto; color: var(--soft); }
+      .stamp {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 3px 10px;
+        border: 2px solid var(--stamp);
+        border-radius: 3px;
+        color: var(--stamp);
+        font-size: 0.75rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        transform: rotate(-2deg);
+      }
+      h3.section {
+        margin: 38px 0 12px;
+        font-family: Georgia, serif;
+        font-size: 1.6rem;
+        letter-spacing: -0.02em;
+      }
+      .cast { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+      .card {
+        padding: 18px 18px 16px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-top: 3px solid var(--water);
+      }
+      .card:nth-child(2) { border-top-color: var(--stamp); }
+      .card:nth-child(3) { border-top-color: #7b6a2c; }
+      .card h4 { margin: 0; font-family: Georgia, serif; font-size: 1.25rem; letter-spacing: -0.01em; }
+      .role { margin: 2px 0 10px; color: var(--soft); font-size: 0.86rem; }
+      .place { margin: 0 0 8px; color: var(--water); font-size: 0.82rem; font-weight: 700; }
+      .secret {
+        margin: 12px 0 0;
+        padding-top: 10px;
+        border-top: 1px solid var(--line);
+        font-size: 0.86rem;
+      }
+      .secret span { display: block; color: var(--stamp); font-size: 0.7rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+      .rule { margin: 24px 0 0; padding: 14px 18px; background: var(--paper); border-left: 4px solid var(--sun); }
+      .rule strong { display: block; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft); margin-bottom: 3px; }
+      footer { margin-top: 34px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--soft); font-size: 0.85rem; }
+      footer a { color: var(--water); font-weight: 700; }
+      .error { color: var(--stamp); font-weight: 700; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <p class="kicker">Three-resident starter set · Sikkel loop</p>
+        <h1 id="town-name">Driehuizen aan de Kom</h1>
+        <p class="motto" id="motto"></p>
+        <p class="tagline" id="tagline"></p>
+      </header>
+
+      <div class="state" id="state" aria-label="Empty starting state"></div>
+
+      <section class="paper" aria-labelledby="paper-name">
+        <h2 class="paper__name" id="paper-name">De Driehuizer Bode</h2>
+        <div class="paper__meta">
+          <span id="paper-ear">Driehuizen aan de Kom</span>
+          <span>Day 0 · one guilder</span>
+          <span>Weather: sunny</span>
+        </div>
+        <div class="blank">
+          <svg class="sun" viewBox="0 0 52 52" aria-hidden="true">
+            <circle cx="26" cy="26" r="12" fill="currentColor" />
+            <g stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <path d="M26 4v6M26 42v6M4 26h6M42 26h6M10.5 10.5l4.2 4.2M37.3 37.3l4.2 4.2M41.5 10.5l-4.2 4.2M14.7 37.3l-4.2 4.2" />
+            </g>
+          </svg>
+          <h2>No edition yet. The Kom is sunny and nobody has made a rule.</h2>
+          <p>This is the empty town a new player starts with: no standing rule, no editions, three neighbours waiting for the first ordinance.</p>
+          <span class="stamp">Day 0</span>
+        </div>
+      </section>
+
+      <p class="rule" id="example-rule"><strong>Example first rule</strong><span></span></p>
+
+      <h3 class="section">The three neighbours</h3>
+      <div class="cast" id="cast"></div>
+
+      <footer>
+        This page is the starting set for the loop in the
+        <a href="../../">Sikkel aan de Vaart</a> repository.
+        The prompt and JSON contract are in <code>run.mjs</code>; the same town data is in <code>town.json</code>.
+        Run <code>node run.mjs --dry-run</code> to read both prompts, or set <code>POLLINATIONS_TOKEN</code> to make one rule, three reactions and one front page.
+      </footer>
+    </div>
+
+    <script>
+      const cast = document.getElementById('cast');
+      const setText = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+
+      fetch('./town.json')
+        .then((response) => {
+          if (!response.ok) throw new Error('Could not load town.json');
+          return response.json();
+        })
+        .then((town) => {
+          document.title = `${town.name} — a three-resident starter for Sikkel`;
+          setText('town-name', town.name);
+          setText('paper-name', town.newspaper);
+          setText('paper-ear', town.name);
+          setText('motto', `“${town.motto}”`);
+          setText('tagline', town.tagline);
+          document.querySelector('#example-rule span').textContent = town.exampleRule;
+
+          const state = document.getElementById('state');
+          const chips = [
+            `Day ${town.emptyState.day}`,
+            'Sunny, empty and rule-free',
+            `${town.residents.length} neighbours`,
+            `${town.emptyState.editions.length} editions`,
+            town.emptyState.activeRule ? 'One standing rule' : 'No standing rule',
+          ];
+          state.replaceChildren(...chips.map((label) => { const span = document.createElement('span'); span.textContent = label; return span; }));
+
+          cast.replaceChildren(...town.residents.map((person) => {
+            const card = document.createElement('article');
+            card.className = 'card';
+            const name = document.createElement('h4'); name.textContent = person.name;
+            const role = document.createElement('p'); role.className = 'role'; role.textContent = person.role;
+            const place = document.createElement('p'); place.className = 'place'; place.textContent = `Found at ${person.place}`;
+            const character = document.createElement('p'); character.textContent = person.character;
+            const secret = document.createElement('p'); secret.className = 'secret';
+            const secretLabel = document.createElement('span'); secretLabel.textContent = 'Would rather you didn’t know';
+            secret.append(secretLabel, person.secret);
+            card.append(name, role, place, character, secret);
+            return card;
+          }));
+        })
+        .catch((error) => {
+          const p = document.createElement('p');
+          p.className = 'error';
+          p.textContent = `${error.message}. Serve this folder over HTTP (for example with a static server) instead of opening the file directly.`;
+          cast.replaceChildren(p);
+        });
+    </script>
+  </body>
+</html>
