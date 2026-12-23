@@ -17,7 +17,7 @@ function pinEdgeClass(resident: Resident): string {
 
 export function TownMap({ day, pulse, selectedId, onSelect }: TownMapProps) {
   const caption =
-    pulse ?? (day === 0 ? 'A sunny, empty polder. Nothing has gone wrong yet.' : 'A quiet day on the Vaart.');
+    pulse ?? (day === 0 ? 'A sunny, empty polder. Nothing has gone wrong yet.' : 'A quiet day on the Vaart Canal.');
 
   return (
     <aside className="map-wrap" aria-label="Town map of Sikkel aan de Vaart">
@@ -31,8 +31,8 @@ export function TownMap({ day, pulse, selectedId, onSelect }: TownMapProps) {
           >
             <title id="map-title">Hand-drawn map of Sikkel aan de Vaart</title>
             <desc id="map-desc">
-              A small polder town inside a sickle-shaped bend of the canal De Vaart. Eight markers show the lock, the
-              printers, the bakery, the church, the fish stall, the mill, the café and the dike house.
+              A small polder town inside a sickle-shaped bend of the Vaart Canal. Eight markers show the lock, the
+              printers, the bakery, the church, the fish shop, the mill, the café and the dike house.
             </desc>
             <defs>
               <clipPath id="map-clip">
@@ -74,8 +74,8 @@ export function TownMap({ day, pulse, selectedId, onSelect }: TownMapProps) {
                 className="map__water-shine"
                 d="M300 27C230 54 174 106 158 174C138 262 176 338 252 384C352 440 500 434 590 388C634 364 664 334 684 296"
               />
-              <text className="map__water-label" x="500" y="444" transform="rotate(-17 500 444)">
-                De Vaart
+              <text className="map__water-label" x="478" y="444" transform="rotate(-17 478 444)">
+                Vaart Canal
               </text>
 
               <path
@@ -191,32 +191,32 @@ export function TownMap({ day, pulse, selectedId, onSelect }: TownMapProps) {
                 Sikkel aan de Vaart
               </text>
               <text x="29" y="59" className="map__subtitle">
-                polderkaart · zevende druk
+                hand-drawn map · seventh printing
               </text>
 
-              <text x="354" y="142" className="map-label map-label--minor">
-                Sluis De Sikkel
+              <text x="344" y="142" className="map-label map-label--minor">
+                Sikkel Lock
               </text>
-              <text x="480" y="204" className="map-label map-label--minor">
-                Drukkerij
+              <text x="490" y="204" className="map-label map-label--minor">
+                Polder Post Press
               </text>
-              <text x="548" y="263" className="map-label map-label--minor">
-                Bakkerij
+              <text x="542" y="263" className="map-label map-label--minor">
+                Bakery
               </text>
               <text x="414" y="288" className="map-label map-label--minor" textAnchor="middle">
-                Lantaarnkerk
+                Lantern Church
               </text>
               <text x="607" y="224" className="map-label map-label--minor" textAnchor="middle">
-                Dijkhuis
+                Dike House
               </text>
               <text x="479" y="354" className="map-label map-label--minor" textAnchor="middle">
                 Café
               </text>
               <text x="378" y="384" className="map-label map-label--minor" textAnchor="middle">
-                Vishandel
+                Fish Shop
               </text>
               <text x="638" y="346" className="map-label map-label--minor" textAnchor="middle">
-                Molen
+                Mill
               </text>
 
               <g className="map__compass" aria-hidden="true">
@@ -229,7 +229,7 @@ export function TownMap({ day, pulse, selectedId, onSelect }: TownMapProps) {
               <g className="map__scale" aria-hidden="true">
                 <path d="M526 464H606M526 459v10M606 459v10M566 461v6" />
                 <text x="526" y="454" className="map__scale-text">
-                  100 meter, ongeveer
+                  about 100 metres
                 </text>
               </g>
 

@@ -1,8 +1,10 @@
-import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import { Archive } from './components/Archive';
 import { CastSection } from './components/CastSection';
 import { Footer } from './components/Footer';
 import { Newspaper } from './components/Newspaper';
+import { PolderScene } from './components/PolderScene';
 import { RuleDesk, type RefusalView } from './components/RuleDesk';
 import { StreetTalk } from './components/StreetTalk';
 import { TownMap } from './components/TownMap';
@@ -115,13 +117,13 @@ function BlankFrontPage({ onShowSpecimen }: { onShowSpecimen: () => void }) {
     <article className="paper paper--blank" aria-label="No edition yet">
       <header className="paper__masthead">
         <span className="paper__ear">Sikkel aan de Vaart</span>
-        <h2 className="paper__name">De Sikkelse Courant</h2>
-        <span className="paper__ear paper__ear--right">Day 0 · one guilder</span>
+        <h2 className="paper__name">The Polder Post</h2>
+        <span className="paper__ear paper__ear--right">Day 0 · one guilder coin</span>
       </header>
       <div className="paper__dateline">
         <span>Before the first edition</span>
         <span>No standing rule</span>
-        <span>Weer: sunny</span>
+        <span>Weather: sunny</span>
       </div>
       <div className="blank">
         <svg className="blank__drawing" viewBox="0 0 360 150" aria-hidden="true">
@@ -135,15 +137,15 @@ function BlankFrontPage({ onShowSpecimen }: { onShowSpecimen: () => void }) {
         </svg>
         <h3 className="blank__headline">No edition yet. The town is sunny and suspiciously calm.</h3>
         <p className="blank__copy">
-          Write the first rule in the box on the left. Sikkel will answer with a front page tomorrow morning.
+          Write the first rule in the rule desk. Sikkel will answer with a front page tomorrow morning.
         </p>
         <button type="button" className="text-button blank__specimen" onClick={onShowSpecimen}>
           Read a specimen front page
         </button>
       </div>
       <footer className="paper__colophon">
-        <span>Printed in Sikkel by Diederik Sikkema.</span>
-        <span>De Sikkelse Courant · Day 0</span>
+        <span>Printed in Sikkel by Derek Sickle.</span>
+        <span>The Polder Post · Day 0</span>
       </footer>
     </article>
   );
@@ -192,6 +194,46 @@ export default function App({ initialTown, signInOutcome, signInPending }: AppPr
   const [engineId, setEngineId] = useState<EngineId>(() => loadEngine());
 
   const latest = state.editions[state.editions.length - 1] ?? null;
+  const reducedMotion = useReducedMotion() ?? false;
+  const latestId = latest?.id ?? null;
+  const celebratedEdition = useRef<string | null>(latestId);
+
+  // A small paper-coloured burst when a fresh edition arrives, never on first load or with reduced motion.
+  useEffect(() => {
+    if (!latestId || latestId === celebratedEdition.current) return;
+    celebratedEdition.current = latestId;
+    if (reducedMotion) return;
+    let cancelled = false;
+    const timer = window.setTimeout(() => {
+      import('canvas-confetti')
+        .then(({ default: confetti }) => {
+          if (cancelled) return;
+          const colors = ['#2e797b', '#e8b84a', '#b93a24', '#8aa27a', '#fbf6ea'];
+          const shared = {
+            particleCount: 64,
+            spread: 66,
+            startVelocity: 32,
+            ticks: 190,
+            gravity: 0.9,
+            scalar: 0.9,
+            zIndex: 70,
+            colors,
+          };
+          confetti({ ...shared, origin: { x: 0.18, y: 0.38 }, angle: 58 });
+          window.setTimeout(() => {
+            if (!cancelled) confetti({ ...shared, particleCount: 52, origin: { x: 0.82, y: 0.32 }, angle: 122 });
+          }, 140);
+        })
+        .catch(() => {
+          // Confetti is only a small delight; the edition is already on screen.
+        });
+    }, 260);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [latestId, reducedMotion]);
+
   const displayedEdition = useMemo(() => {
     if (viewingDay === null) return latest;
     return state.editions.find((edition) => edition.day === viewingDay) ?? latest;
@@ -521,13 +563,24 @@ export default function App({ initialTown, signInOutcome, signInPending }: AppPr
 
       <main>
         <section className="hero" aria-labelledby="hero-heading">
-          <div className="hero__desk">
+          <div className="hero__clouds" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+          </div>
+
+          <motion.div
+            className="hero__desk"
+            initial={reducedMotion ? false : { opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: [0.22, 0.9, 0.24, 1] }}
+          >
             <div className="hero__copy">
               <h1 id="hero-heading" className="hero__title">
                 One rule. Eight neighbours. No quiet week.
               </h1>
               <p className="hero__sub">
-                Write a rule. Eight neighbours take it entirely too seriously.
+                Write one rule for a tiny polder town below sea level. Eight neighbours take it entirely too seriously.
               </p>
             </div>
 
@@ -552,9 +605,17 @@ export default function App({ initialTown, signInOutcome, signInPending }: AppPr
               onDismissRefusal={() => setRefusal(null)}
               onEngineChange={handleEngineChange}
             />
-          </div>
+          </motion.div>
 
-          <TownMap day={state.day} pulse={mapPulse} selectedId={selectedId} onSelect={handleSelectResident} />
+          <motion.div
+            className="hero__stage"
+            initial={reducedMotion ? false : { opacity: 0, y: 22 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.12, ease: [0.22, 0.9, 0.24, 1] }}
+          >
+            <PolderScene day={state.day} stamp={latest?.paper.stamp ?? null} pulse={mapPulse} />
+            <TownMap day={state.day} pulse={mapPulse} selectedId={selectedId} onSelect={handleSelectResident} />
+          </motion.div>
         </section>
 
         <CastSection open={castOpen} selectedId={selectedId} onToggle={handleToggleCast} />
@@ -608,9 +669,9 @@ export default function App({ initialTown, signInOutcome, signInPending }: AppPr
           {busy ? (
             <PressProgress progress={progress} />
           ) : displayedEdition ? (
-            <Newspaper edition={displayedEdition} />
+            <Newspaper key={displayedEdition.id} edition={displayedEdition} />
           ) : isSpecimenView ? (
-            <Newspaper edition={SPECIMEN_EDITION} isSpecimen />
+            <Newspaper key="specimen" edition={SPECIMEN_EDITION} isSpecimen />
           ) : (
             <BlankFrontPage onShowSpecimen={handleShowSpecimen} />
           )}

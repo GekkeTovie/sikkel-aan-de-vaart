@@ -1,3 +1,4 @@
+import { motion, useReducedMotion } from 'motion/react';
 import { getResident } from '../data/sikkel';
 import type { ResidentReaction } from '../engine/types';
 import { Glyph } from './Glyph';
@@ -8,6 +9,8 @@ interface StreetTalkProps {
 }
 
 export function StreetTalk({ day, reactions }: StreetTalkProps) {
+  const reduced = useReducedMotion() ?? false;
+
   return (
     <section className="talk-section" aria-labelledby="talk-heading">
       <div className="section-heading">
@@ -16,11 +19,18 @@ export function StreetTalk({ day, reactions }: StreetTalkProps) {
       </div>
 
       <div className="talk-grid">
-        {reactions.map((reaction) => {
+        {reactions.map((reaction, index) => {
           const resident = getResident(reaction.id);
           if (!resident) return null;
           return (
-            <article className={`talk tone-${resident.tone}`} key={reaction.id}>
+            <motion.article
+              className={`talk tone-${resident.tone}`}
+              key={`${day}-${reaction.id}`}
+              initial={reduced ? false : { opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.4, delay: (index % 4) * 0.06, ease: [0.22, 0.9, 0.24, 1] }}
+            >
               <header className="talk__head">
                 <span className="talk__badge" aria-hidden="true">
                   <Glyph name={resident.glyph} size={21} />
@@ -48,7 +58,7 @@ export function StreetTalk({ day, reactions }: StreetTalkProps) {
                   <dd>{reaction.invention}</dd>
                 </div>
               </dl>
-            </article>
+            </motion.article>
           );
         })}
       </div>

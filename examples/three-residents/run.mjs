@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Driehuizen aan de Kom: the smallest reusable version of the Sikkel loop.
+// Three Houses on the Bend: the smallest reusable version of the Sikkel loop.
 // One rule -> one residents call -> one newspaper call. No dependencies.
 //
 //   node run.mjs --dry-run                     print the prompts, make no calls
@@ -33,7 +33,7 @@ function check(condition, message) {
   if (!condition) stop(message);
 }
 
-const residentsSystem = `You are the town simulator for ${town.name}, a fictional polder town. You turn one player's rule into a typed ordinance and show how each of the fixed residents lives with it. Write in English and keep the local proper names.
+const residentsSystem = `You are the town simulator for ${town.name}, a fictional polder town. You turn one player's rule into a typed ordinance and show how each of the fixed residents lives with it. Write entirely in English and use the English place and family names given. Never use Dutch words or untranslated phrases.
 
 THE ONE LAW
 The player's rule is law. Every resident must carry it out, comply with it, or actively work around it. Nobody may ignore the rule or debate whether it should exist. If the rule is vague, type up the clearest local ordinance that still matches the player's wish. If it is silly, play it completely straight.
@@ -85,7 +85,7 @@ function residentBrief() {
 const residentsUser = [
   `Town: ${town.name}. ${town.tagline}`,
   `Motto: "${town.motto}"`,
-  `Newspaper: ${town.newspaper}. Money: the guilder.`,
+  `Newspaper: ${town.newspaper}. Money: the guilder (an old local coin).`,
   '',
   'THE RESIDENTS (use these ids exactly, in this order)',
   residentBrief(),
@@ -192,7 +192,7 @@ const reactionLines = residents.data.residents
 const paperUser = [
   `Town: ${town.name}. ${town.tagline}`,
   `Motto: "${town.motto}"`,
-  `Newspaper: ${town.newspaper}. Money: the guilder.`,
+  `Newspaper: ${town.newspaper}. Money: the guilder (an old local coin).`,
   '',
   'DAY 1 FRONT PAGE',
   `The council has enacted a new rule. Player's text: "${ruleText}"`,

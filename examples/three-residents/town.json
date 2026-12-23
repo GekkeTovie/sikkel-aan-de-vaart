@@ -1,14 +1,14 @@
 {
-  "name": "Driehuizen aan de Kom",
-  "newspaper": "De Driehuizer Bode",
-  "motto": "Drie hoofden, één dijk.",
-  "tagline": "A tiny invented polder town, used here as a reusable starter for the Sikkel loop.",
+  "name": "Three Houses on the Bend",
+  "newspaper": "The Three Houses Herald",
+  "motto": "Three heads, one dike.",
+  "tagline": "A tiny invented polder town — low farmland won back from the water — used here as a reusable starter for the Sikkel loop.",
   "residents": [
     {
-      "id": "saar",
-      "name": "Saar de Vries",
-      "role": "Ferry keeper at the Kom",
-      "place": "Het Veerhuis",
+      "id": "sara",
+      "name": "Sara Fields",
+      "role": "Ferry keeper on the Bend",
+      "place": "The Ferry House",
       "character": "Unflappable, punctual and fond of a quiet grudge. Knows who crossed the water before breakfast.",
       "secret": "She keeps a second ferry timetable under the seat, for passengers she likes.",
       "voice": "Short, dry, nautical.",
@@ -16,11 +16,11 @@
     },
     {
       "id": "otto",
-      "name": "Otto Bakker",
-      "role": "Baker at Bakkerij De Rechte Hoek",
-      "place": "Bakkerij De Rechte Hoek",
+      "name": "Otto Baker",
+      "role": "Baker at The Right Angle Bakery",
+      "place": "The Right Angle Bakery",
       "character": "Cheerful and competitive. Treats every local rule as a new product line.",
-      "secret": "His famous appeltaart starts life in a supermarket freezer box, under a tea towel.",
+      "secret": "His famous apple pie starts life in a supermarket freezer box, under a tea towel.",
       "voice": "Warm, fast, always selling.",
       "wants": "To sell out before noon and be thanked for it."
     },
@@ -28,7 +28,7 @@
       "id": "noor",
       "name": "Noor Aydin",
       "role": "Librarian and town crier",
-      "place": "De Leeslamp",
+      "place": "The Reading Lamp",
       "character": "Curious, precise and unable to resist correcting a rumour.",
       "secret": "She practises the town announcements in the mirror with a fake mayor's voice.",
       "voice": "Measured, precise, then suddenly funny.",
@@ -36,5 +36,5 @@
     }
   ],
   "emptyState": { "v": 1, "day": 0, "activeRule": null, "editions": [] },
-  "exampleRule": "Every Saturday, all boats in the Kom must be named after a cheese."
+  "exampleRule": "Every Saturday, all boats on the Bend must be named after a cheese."
 }

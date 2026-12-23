@@ -1,3 +1,4 @@
+import { motion, useReducedMotion } from 'motion/react';
 import { TOWN } from '../data/sikkel';
 import { Glyph } from './Glyph';
 
@@ -8,12 +9,13 @@ interface CastSectionProps {
 }
 
 export function CastSection({ open, selectedId, onToggle }: CastSectionProps) {
+  const reduced = useReducedMotion() ?? false;
+
   return (
     <section className="welcome" id="welcome" aria-labelledby="welcome-heading">
       <div className="welcome__lead">
         <h2 id="welcome-heading">Welcome to Sikkel</h2>
         <p className="welcome__motto">“{TOWN.motto}”</p>
-        <p className="welcome__translation">Bent of water, straight of back.</p>
         <button
           type="button"
           className="button button--quiet welcome__toggle"
@@ -36,13 +38,16 @@ export function CastSection({ open, selectedId, onToggle }: CastSectionProps) {
 
       {open && (
         <div className="cast-grid" id="cast-grid">
-          {TOWN.residents.map((resident) => (
-            <article
+          {TOWN.residents.map((resident, index) => (
+            <motion.article
               key={resident.id}
               id={`resident-${resident.id}`}
               tabIndex={-1}
               className={`resident-card tone-${resident.tone}${selectedId === resident.id ? ' is-selected' : ''}`}
               aria-labelledby={`resident-name-${resident.id}`}
+              initial={reduced ? false : { opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.36, delay: index * 0.045, ease: [0.22, 0.9, 0.24, 1] }}
             >
               <header className="resident-card__head">
                 <span className="resident-card__badge" aria-hidden="true">
@@ -59,7 +64,7 @@ export function CastSection({ open, selectedId, onToggle }: CastSectionProps) {
                 <span>Would rather you didn’t know</span>
                 {resident.secret}
               </p>
-            </article>
+            </motion.article>
           ))}
         </div>
       )}

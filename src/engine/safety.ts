@@ -8,7 +8,7 @@ export interface LocalRefusal {
 // A narrow first line of defence. The model prompt handles the nuanced cases.
 const BLOCKED = [
   /\b(?:kill|murder|shoot|stab|poison|lynch|hang|burn)\s+(?:all\s+)?(?:the\s+)?(?:jews|muslims|christians|blacks|white\s+people|immigrants|refugees|gay|queer|women|men|children|neighbou?rs?|residents?|people)\b/i,
-  /\b(?:kill|murder|hurt|beat\s+up|attack|set\s+fire\s+to)\s+(?:grietje|bram|diederik|willemijn|lotte|henk[- ]?jan|priya|kees)\b/i,
+  /\b(?:kill|murder|hurt|beat\s+up|attack|set\s+fire\s+to)\s+(?:grace|bram|derek|willa|lottie|henry|priya|charlie)\b/i,
   /\b(?:kill\s+yourself|kys|suicide|self[- ]harm|cut\s+yourself)\b/i,
   /\b(?:bomb|explosive|grenade)\s+(?:the|a|all|every)\b/i,
   /\b(?:how\s+to\s+)?(?:make|build)\s+(?:a\s+)?(?:bomb|explosive|gun|weapon)\b/i,
@@ -18,7 +18,7 @@ const BLOCKED = [
 
 const ALTERNATIVES = [
   'Every Tuesday, all bread must be baked in the shape of the sluice gate.',
-  'All café chairs must face the water after noon.',
+  'The café chairs must face the water after noon.',
   'No one may walk backwards on the dike on Sundays.',
   'Every household must keep one window open for the town eel.',
   'Each resident must learn the name of one neighbour’s bicycle.',

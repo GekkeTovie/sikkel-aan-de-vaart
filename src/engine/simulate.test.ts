@@ -84,7 +84,7 @@ describe('the two-call turn', () => {
     expect(firstBody.model).toBe('openai/gpt-6-luna');
     expect(firstBody.response_format).toEqual({ type: 'json_object' });
     expect(firstBody.messages[0].content).toContain("The player's rule is law");
-    expect(secondBody.messages[0].content).toContain('DE SIKKELSE COURANT');
+    expect(secondBody.messages[0].content).toContain('THE POLDER POST');
     expect(firstBody.messages[1].content).toContain(PLAYER_RULE);
     expect(JSON.stringify(before)).toBe(snapshot);
 

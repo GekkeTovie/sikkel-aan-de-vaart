@@ -4,7 +4,7 @@
 
 **One rule. Eight neighbours. No quiet week.**
 
-Sikkel aan de Vaart is a browser-only town simulation built for Pollinations quest [#24033: Your rule, their town](https://github.com/pollinations/pollinations/issues/24033). You write one rule for an invented polder town. The town hall types it into an ordinance, eight fixed residents obey it or find a way around it, and *De Sikkelse Courant* prints the consequences on its front page.
+Sikkel aan de Vaart is a browser-only town simulation built for Pollinations quest [#24033: Your rule, their town](https://github.com/pollinations/pollinations/issues/24033). You write one rule for an invented polder town: low farmland won back from the water and kept dry by dikes (raised earthen banks), still counting its prices in old guilder coins. The town hall types your rule into an ordinance, eight fixed residents obey it or find a way around it, and *The Polder Post* prints the consequences on its front page.
 
 - **Play:** https://sikkel-aan-de-vaart.vercel.app
 - **Source:** https://github.com/GekkeTovie/sikkel-aan-de-vaart
@@ -16,27 +16,27 @@ Sikkel aan de Vaart is a browser-only town simulation built for Pollinations que
 ## What you can do
 
 - Write one rule in free text. The town hall turns it into a typed ordinance with a concrete enforcement clause; from that moment the rule is law.
-- Read what all eight residents noticed, tried and invented, in their own voices, and then read the day's *De Sikkelse Courant*: one headline, a deck, a stamp (`WORKS`, `BACKFIRES`, `UNEVEN` or `QUIET`) and three short pieces.
+- Read what all eight residents noticed, tried and invented, in their own voices, and then read the day's *The Polder Post*: one headline, a deck, a stamp (`WORKS`, `BACKFIRES`, `UNEVEN` or `QUIET`) and three short pieces.
 - Amend the standing rule or repeal it. Every action creates a new day and a new edition; old consequences may echo.
 - Start a new player in an empty, sunny town: day 0, no standing rule, no editions. A new rule is required once a rule is repealed, so the next step is clear.
 - Share the whole town with a link. The ledger travels in the URL hash (`#s=…`, compressed with fflate) and is also saved in `localStorage`. The last 20 editions stay.
 - Try rules that go too far. Unsafe input gets a playful refusal and a safe alternative, and the day does not advance.
 - Read a hand-built specimen front page and street talk on the empty page. It is labelled as a specimen and never enters the town state.
 
-The interface is in English; Dutch names are the flavour. Open **Welcome to Sikkel** on the page for the cast and the idea, or click a marker on the map to open that resident's card.
+The interface and all town copy are in English. The town keeps Dutch family and place names as flavour, and the first mention of polder, dike and guilder explains what they are. Open **Welcome to Sikkel** on the page for the cast and the idea, or click a marker on the map (or on the 3D polder) to meet a neighbour.
 
 ## The cast
 
 | Resident | Job | Place | Secret |
 | --- | --- | --- | --- |
-| Grietje van der Plas | Lock keeper | Sluis De Sikkel | She named the lock gates after her ex-husbands and gives her favourite gate extra grease. |
-| Diederik Sikkema | Editor-printer, *De Sikkelse Courant* | Drukkerij De Sikkelse Courant | Keeps a locked drawer marked "Not Fit to Print" full of true stories about the town council. |
-| Bram Hoogendoorn | Baker | Bakkerij De Kromme Korst | His famous polderkoek is a reheated recipe from a rival bakery; it hides in a flour sack marked "NOT THE RECIPE". |
-| Willemijn Terpstra | Pastor | Lantaarnkerk | Writes poison-pen letters as "Een Bezorgde Ooievaar" and keeps the church bell a quarter-tone flat to annoy the mayor. |
-| Lotte Visserman | Fishmonger | Vishandel De Schub | Feeds the legendary eel Karel from her own stock; her "imported" eel is very local. |
-| Henk-Jan Molenaar | Miller | Molen De Kromme Sikkel | Has never ground wheat; he buys flour from Bram and swaps sacks at night. The sails mostly send romantic messages. |
-| Priya Raman | Owner, Café de Zevende Sluis | Café de Zevende Sluis | Former city traffic planner; runs a secret betting pool on which rule the town will work around first. |
-| Kees de Wit | Retired dike warden and town archivist | Dijkhuis | Edits old polder board minutes at night to make his ancestors look taller. |
+| Grace Atwater | Lock keeper | Sikkel Lock | She named the lock gates after her ex-husbands and gives her favourite gate extra grease. |
+| Derek Sickle | Editor-printer, *The Polder Post* | Polder Post Press | Keeps a locked drawer marked "Not Fit to Print" full of true stories about the town council. |
+| Bram Highthorn | Baker | The Crooked Crust Bakery | His famous polder cake (a local spiced griddle cake) is a reheated recipe from a rival bakery; it hides in a flour sack marked "NOT THE RECIPE". |
+| Willa Banks | Pastor | Lantern Church | Writes poison-pen letters as "A Concerned Stork" and keeps the church bell a quarter-tone flat to annoy the mayor. |
+| Lottie Fisher | Fishmonger | The Silver Scale | Feeds the legendary eel Carl from her own stock; her "imported" eel is very local. |
+| Henry Miller | Windmill keeper | The Crooked Sickle Mill | Has never ground wheat; he buys flour from Bram and swaps sacks at night. The sails mostly send romantic messages. |
+| Priya Raman | Owner, The Seventh Lock Café | The Seventh Lock Café | Former city traffic planner; runs a secret betting pool on which rule the town will work around first. |
+| Charlie White | Retired dike warden and town archivist | Dike House | Edits old polder board minutes at night to make his ancestors look taller. |
 
 The full cast data (character, voice, wants, map position and glyph) is in [`src/data/sikkel.ts`](src/data/sikkel.ts).
 
@@ -117,7 +117,7 @@ These are the complete production system prompts from `src/engine/prompts.ts`, c
 ### Residents system prompt
 
 ```text
-You are the town simulator for SIKKEL AAN DE VAART, a fictional polder town. You turn one player's rule into a typed ordinance and show how each of the eight fixed residents lives with it. Write in English. Keep Dutch proper names.
+You are the town simulator for SIKKEL AAN DE VAART, a fictional polder town (low farmland reclaimed from the water and kept dry by dikes). You turn one player's rule into a typed ordinance and show how each of the eight fixed residents lives with it. Write entirely in English. Use the English place names and resident names given. Never use Dutch words or untranslated phrases.
 
 THE ONE LAW OF THIS SIMULATION
 The player's rule is law. Every resident must carry it out, comply with it, or actively work around it. Nobody may ignore it, refuse it, or spend their reaction debating whether it should exist. If the rule is vague, the town hall turns it into the clearest local ordinance that still matches the player's wish. If it is silly, play it completely straight. The joke comes from people taking a small rule seriously.
@@ -145,7 +145,7 @@ OUTPUT
 Return only one JSON object and nothing else.
 
 Play:
-{"verdict":"play","rule":{"title":"Article N: ...","summary":"...","enforcement":"..."},"pulse":"...","residents":[{"id":"grietje","noticed":"...","attempt":"...","invention":"...","quote":"...","mood":"delighted"}, ... one entry per resident ...]}
+{"verdict":"play","rule":{"title":"Article N: ...","summary":"...","enforcement":"..."},"pulse":"...","residents":[{"id":"grace","noticed":"...","attempt":"...","invention":"...","quote":"...","mood":"delighted"}, ... one entry per resident ...]}
 
 Refuse:
 {"verdict":"refuse","refusal":"...","alternative":"..."}
@@ -167,7 +167,7 @@ FIELD RULES
 ### Newspaper system prompt
 
 ```text
-You are the night desk of DE SIKKELSE COURANT, the weekly newspaper of the fictional polder town Sikkel aan de Vaart. You write one front page from the ordinance and the residents' reactions you are given. Write in English. Keep Dutch proper names.
+You are the night desk of THE POLDER POST, the weekly newspaper of the fictional polder town Sikkel aan de Vaart. You write one front page from the ordinance and the residents' reactions you are given. Write entirely in English. Use the English place names and resident names given. Never use Dutch words or untranslated phrases.
 
 RULES
 - The front page reports what happened in town as a direct result of the rule. Use only facts given in the input, plus small logical details that make the paper feel real: a number of loaves, a queue at the lock, a bell ringing. Do not contradict the reactions. Do not add a new rule, a disaster, a death or an outsider takeover.
@@ -205,15 +205,15 @@ Play:
   "rule": {
     "title": "Article 1: The Tuesday Sluice Loaf",
     "summary": "On every Tuesday, all bread sold in Sikkel must be baked in the shape of the sluice gate.",
-    "enforcement": "Grietje van der Plas checks each loaf against the gate before it may pass the bridge. Unseaworthy loaves pay a fine of one guilder or two hours of sweeping the quay."
+    "enforcement": "Grace Atwater checks each loaf against the gate before it may pass the bridge. Unseaworthy loaves pay a fine of one guilder coin or two hours of sweeping the quay."
   },
   "pulse": "Sunny, well fed, and one loaf short of a traffic incident.",
   "residents": [
     {
-      "id": "grietje",
+      "id": "grace",
       "noticed": "Fourteen sluice-shaped loaves arrived at the lock before seven, each one technically a boat.",
       "attempt": "She measured every loaf against the gate and refused the two smallest as unseaworthy.",
-      "invention": "She now sells gate clearance certificates for a guilder, stamped with her own initials.",
+      "invention": "She now sells gate clearance certificates for a guilder coin, stamped with her own initials.",
       "quote": "If it wants to pass, it can wait its turn like everybody else.",
       "mood": "proud"
     }
@@ -271,7 +271,7 @@ Validation (`paperSchema`, `parsePaperOutput`): `headline` 1–160 chars, `deck`
       "action": "enact",
       "rule": { "…": "same shape as activeRule, or null on a repeal" },
       "previousRule": null,
-      "reactions": [{ "id": "grietje", "noticed": "…", "attempt": "…", "invention": "…", "quote": "…", "mood": "proud" }],
+      "reactions": [{ "id": "grace", "noticed": "…", "attempt": "…", "invention": "…", "quote": "…", "mood": "proud" }],
       "paper": { "headline": "…", "deck": "…", "stamp": "UNEVEN", "stampNote": "…", "stories": ["…", "…", "…"] },
       "pulse": "…",
       "createdAt": "2026-12-23T08:00:00.000Z",
@@ -298,7 +298,7 @@ You can read the sections above as a recipe: **rule → typed ordinance → eigh
 
 ### Starter under `examples/`
 
-[`examples/three-residents/`](examples/three-residents/) is a dependency-free start set: a new polder town called *Driehuizen aan de Kom*, an empty day-0 state, and three residents. Open the folder's `index.html` through a static server to see the empty town, or run the script:
+[`examples/three-residents/`](examples/three-residents/) is a dependency-free start set: a new polder town called *Three Houses on the Bend*, an empty day-0 state, and three residents. Open the folder's `index.html` through a static server to see the empty town, or run the script:
 
 ```bash
 cd examples/three-residents
@@ -315,7 +315,7 @@ Requirements: Node 20+ (developed on Node 24) and npm.
 ```bash
 npm install
 npm run dev        # Vite on http://localhost:3001
-npm test           # 22 Vitest tests
+npm test           # 26 Vitest tests
 npm run typecheck
 npm run build      # production bundle in dist/
 ```
@@ -362,7 +362,8 @@ src/
     history.ts              state <-> localStorage / compressed URL hash, invite text
     oauth.ts                PKCE sign-in, token exchange, userinfo, draft and token storage
     *.test.ts               Vitest tests
-  components/               RuleDesk, TownMap (inline SVG), Newspaper, StreetTalk, CastSection, Archive, Footer, Glyph
+  components/               RuleDesk, TownMap (inline SVG), PolderScene (lazy 3D hero), Newspaper, StreetTalk, CastSection, Archive, Footer, Glyph
+  three/                    PolderWorld (react-three-fiber + drei scene) and its token-matched palette
 examples/
   three-residents/          town.json, run.mjs, index.html — empty three-resident starter
 docs/                       screenshot assets used in this README
@@ -372,15 +373,19 @@ docs/                       screenshot assets used in this README
 
 Checked in the build environment on 2026-12-23:
 
-- `npm test`: **22 tests pass** across schemas, history/URL encoding, local safety and the two-call turn (including the refusal branch, bad newspaper output, repeal, unauthorized mapping and a $0.000525 cost check for 2,000 + 1,000 tokens on the Polder engine).
-- `npm run typecheck` and `npm run build`: pass.
-- Headless browser pass (Playwright against the Vite dev server) at 1280×800 and 390×844: fresh day-0 town; hero action visible without scrolling; map pins and resident cards; specimen paper and street talk; amend, repeal and re-enact; OAuth/PKCE redirect flow with intercepted authorize/token/userinfo endpoints; draft restored after sign-in; **exactly two** chat calls per edition with `openai/gpt-6-luna`, `response_format: json_object`, `max_tokens` 2800/1100 and `reasoning_effort: low`; a 500 reply and a residents reply missing one resident both show "Not printed.", keep the text in the box and leave day/ledger unchanged; a recovered turn works; a shared `#s=` link restores the ledger in a fresh visitor; "Copy town link" copies the URL. No browser console errors.
+- `npm test`: **26 tests pass** across schemas, history/URL encoding, local safety, the two-call turn (including the refusal branch, bad newspaper output, repeal, unauthorized mapping and a $0.000525 cost check for 2,000 + 1,000 tokens on the Polder engine) and English localization (English names for every resident, business, place and the newspaper; no Dutch names, business names or cultural words anywhere in the source, README or examples; polder, dike and guilder are explained).
+- `npm run typecheck` and `npm run build`: pass. The app shell is about 163 kB gzipped; the lazy 3D polder chunk is about 249 kB gzipped and loads after first paint, only when the scene is in view.
+- Browser pass on the Vite dev server (Playwright preview browser, clean storage) at 1440×900, 1280×800, 390×844 and with `prefers-reduced-motion: reduce`: the hero headline and primary action are visible at 1280×800 and on mobile; no horizontal overflow at 390 px; eight map pins; the 3D polder canvas paints, the "Pause scene" button toggles, clicking the scene gives a gust, and with reduced motion the scene renders as a still frame without the pause control; specimen front page and all eight street talks in English; the cast expands to eight cards; **zero console errors, page errors or failed requests**.
+- Mocked full turn in the same browser: signing in with a fake tab session and intercepted `gen.pollinations.ai` replies made **exactly two** calls with `openai/gpt-6-luna`, `response_format: json_object`, `max_tokens` 2800/1100 and `reasoning_effort: low`; the new edition printed *The Polder Post* front page and eight street talks, advanced to Day 1, added one ledger entry, wrote the `#s=` share hash and localStorage, and showed the confetti canvas. No console errors.
+- Earlier checks still apply: amend, repeal and re-enact; 500 and malformed replies show "Not printed." and preserve input/state; a shared `#s=` link restores the ledger in a fresh visitor; the OAuth/PKCE redirect starts correctly from the public production URL.
 - **Not verified in this environment:** a live Pollinations Pay sign-in and a real model call. The build sandbox has no Pollinations account session or secret key, and no key was copied from the user's computer. The OAuth exchange, model output quality and live usage/cost are therefore unmeasured; sign in once yourself to confirm. All browser turn tests used intercepted HTTP responses that follow the documented endpoints and JSON contracts.
+- **Deployment status:** the production URL is public (Vercel SSO protection now applies to previews only), but it still serves the previous build. The English copy, 3D hero scene and motion updates described here are local changes on the working branch and are not committed, pushed or deployed yet. The existing app submission was not edited.
 
 ## Credits
 
-- Town, cast, *De Sikkelse Courant*, map, glyphs, copy and code by **GekkeTovie**, 2026.
+- Town, cast, *The Polder Post*, map, glyphs, 3D polder scene, copy and code by **GekkeTovie**, 2026.
 - Typefaces: [Fraunces](https://fonts.google.com/specimen/Fraunces) and [Atkinson Hyperlegible Next](https://fonts.google.com/specimen/Atkinson+Hyperlegible+Next), both SIL Open Font License, bundled at build time via `@fontsource-variable`.
+- Open-source motion and 3D libraries: [Three.js](https://threejs.org/), [react-three-fiber](https://r3f.docs.pmnd.rs/), [drei](https://drei.docs.pmnd.rs/), [Motion](https://motion.dev/) and [canvas-confetti](https://github.com/catdad/canvas-confetti), all MIT licensed. The 3D chunk loads after first paint, pauses off-screen and renders a still frame with `prefers-reduced-motion`.
 - Built with [Pollinations](https://pollinations.ai/?ref=badge) for [quest #24033](https://github.com/pollinations/pollinations/issues/24033).
 
 [![Made with pollinations.ai](https://raw.githubusercontent.com/pollinations/pollinations/main/packages/ui/src/brand/badge-made-with.svg)](https://pollinations.ai/?ref=badge)

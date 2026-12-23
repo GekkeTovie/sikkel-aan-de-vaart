@@ -18,7 +18,7 @@ node run.mjs --dry-run
 That prints the two prompts and makes no calls. To run one real turn from your own Pollinations balance:
 
 ```bash
-POLLINATIONS_TOKEN=sk_... node run.mjs --rule="Every Saturday, all boats in the Kom must be named after a cheese."
+POLLINATIONS_TOKEN=sk_... node run.mjs --rule="Every Saturday, all boats on the Bend must be named after a cheese."
 ```
 
 Optional: `POLLINATIONS_MODEL=google/gemini-2.5-flash-lite` switches model. The token is read from the environment only; do not put a secret key in frontend code or commit it.
