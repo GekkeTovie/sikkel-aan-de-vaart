@@ -190,6 +190,8 @@ export default function App({ initialTown, signInOutcome, signInPending }: AppPr
   const [error, setError] = useState<string | null>(null);
   const [refusal, setRefusal] = useState<RefusalView | null>(null);
   const [notice, setNotice] = useState<string | null>(initialTown.notice);
+  const [pendingShare, setPendingShare] = useState<TownState | null>(initialTown.pendingShare);
+  const savedBeforeShare = useRef<TownState | null>(initialTown.saved);
   const [toast, setToast] = useState<string | null>(null);
   const [engineId, setEngineId] = useState<EngineId>(() => loadEngine());
 
@@ -278,8 +280,9 @@ export default function App({ initialTown, signInOutcome, signInPending }: AppPr
   }, [signInOutcome]);
 
   // Keep the ledger in localStorage and mirror it into the URL hash.
+  // A shared town waits for the visitor's choice: nothing is saved while it is pending.
   useEffect(() => {
-    if (typeof window === 'undefined') return;
+    if (typeof window === 'undefined' || pendingShare) return;
     const search = new URLSearchParams(window.location.search);
     if (search.has('code') || search.has('error')) return;
     if (state.day === 0 && state.editions.length === 0) {
@@ -292,7 +295,7 @@ export default function App({ initialTown, signInOutcome, signInPending }: AppPr
     saveStoredState(state);
     const url = shareUrlFor(state, window.location.origin, window.location.pathname);
     window.history.replaceState(null, '', url);
-  }, [state]);
+  }, [state, pendingShare]);
 
   useEffect(() => {
     if (!notice) return;
@@ -337,6 +340,39 @@ export default function App({ initialTown, signInOutcome, signInPending }: AppPr
     setAuth(null);
     setError(null);
     setNotice('Signed out. Your town stayed put.');
+  }
+
+  function handleOpenShared() {
+    if (!pendingShare) return;
+    const shared = pendingShare;
+    saveStoredState(shared);
+    savedBeforeShare.current = shared;
+    setState(shared);
+    setInput(shared.activeRule?.raw ?? '');
+    setRepealMode(false);
+    setViewingDay(null);
+    setShowSpecimen(false);
+    setError(null);
+    setRefusal(null);
+    setPendingShare(null);
+    setNotice('Saved this shared town in this browser. From here on it is yours to write rules for.');
+  }
+
+  function handleKeepOwnTown() {
+    const own = savedBeforeShare.current;
+    setPendingShare(null);
+    setState(own ?? emptyState());
+    setInput(own?.activeRule?.raw ?? '');
+    setRepealMode(false);
+    setViewingDay(null);
+    setShowSpecimen(false);
+    setError(null);
+    setRefusal(null);
+    setNotice(
+      own
+        ? 'Kept the town saved in this browser. Nothing from the shared link was saved.'
+        : 'Started a fresh town in this browser. Nothing from the shared link was saved.',
+    );
   }
 
   function handleInput(value: string) {
@@ -584,6 +620,30 @@ export default function App({ initialTown, signInOutcome, signInPending }: AppPr
               </p>
             </div>
 
+            {pendingShare ? (
+              <section className="desk share-choice" aria-labelledby="share-choice-heading">
+                <div className="desk__head">
+                  <h2 id="share-choice-heading">A friend shared their town with you</h2>
+                  <p className="desk__intro">
+                    You opened a shared copy of Sikkel. Nothing has been saved in this browser yet. Choose
+                    which town you want to open.
+                  </p>
+                </div>
+                <div className="share">
+                  <button type="button" className="button" onClick={handleOpenShared}>
+                    Open the shared town
+                  </button>
+                  <button type="button" className="button button--quiet" onClick={handleKeepOwnTown}>
+                    {savedBeforeShare.current ? 'Keep my saved town' : 'Start a fresh town of my own'}
+                  </button>
+                </div>
+                <p className="desk__intro">
+                  {savedBeforeShare.current
+                    ? 'Your saved town stays untouched unless you open the shared one.'
+                    : 'No town is saved in this browser yet. Opening the shared town saves it here.'}
+                </p>
+              </section>
+            ) : (
             <RuleDesk
               state={state}
               input={input}
@@ -605,6 +665,7 @@ export default function App({ initialTown, signInOutcome, signInPending }: AppPr
               onDismissRefusal={() => setRefusal(null)}
               onEngineChange={handleEngineChange}
             />
+            )}
           </motion.div>
 
           <motion.div

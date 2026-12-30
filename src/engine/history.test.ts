@@ -1,6 +1,6 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { SPECIMEN_EDITION } from '../data/sikkel';
-import { decodeState, encodeState, inviteText, readShareToken, shareUrlFor } from './history';
+import { STORAGE_KEY, decodeState, encodeState, inviteText, loadInitialTown, readShareToken, shareUrlFor } from './history';
 import { emptyState, type TownState } from './types';
 
 function specimenState(): TownState {
@@ -57,5 +57,53 @@ describe('town history encoding', () => {
     const note = inviteText(specimenState(), 'https://sikkel.example/#s=abc');
     expect(note).toContain('A Sluice in Every Oven');
     expect(note).toContain('https://sikkel.example/#s=abc');
+  });
+});
+
+describe('opening a shared town', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  function fakeWindow(hash: string, initial: Record<string, string> = {}) {
+    const store = new Map<string, string>(Object.entries(initial));
+    return {
+      location: { hash },
+      localStorage: {
+        getItem: (key: string) => store.get(key) ?? null,
+        setItem: (key: string, value: string) => {
+          store.set(key, value);
+        },
+        removeItem: (key: string) => {
+          store.delete(key);
+        },
+      },
+      store,
+    };
+  }
+
+  it('shows the shared town without saving it and reports the saved town', () => {
+    const shared = specimenState();
+    const own: TownState = {
+      ...specimenState(),
+      day: 3,
+      editions: [{ ...SPECIMEN_EDITION, id: 'own-1', day: 3 }],
+    };
+    const win = fakeWindow(`#s=${encodeState(shared)}`, { [STORAGE_KEY]: JSON.stringify(own) });
+    vi.stubGlobal('window', win);
+    const town = loadInitialTown();
+    expect(town.source).toBe('shared');
+    expect(town.pendingShare).toEqual(shared);
+    expect(town.state).toEqual(shared);
+    expect(town.saved).toEqual(own);
+    expect(win.store.get(STORAGE_KEY)).toBe(JSON.stringify(own));
+  });
+
+  it('saves nothing when the browser has no town yet', () => {
+    const shared = specimenState();
+    const win = fakeWindow(`#s=${encodeState(shared)}`);
+    vi.stubGlobal('window', win);
+    const town = loadInitialTown();
+    expect(town.pendingShare).toEqual(shared);
+    expect(town.saved).toBeNull();
+    expect(win.store.size).toBe(0);
   });
 });

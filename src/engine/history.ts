@@ -90,33 +90,41 @@ export interface InitialTown {
   state: TownState;
   source: 'shared' | 'saved' | 'fresh';
   notice: string | null;
+  /** The town from the share link, waiting for the visitor to choose. Null when there is no valid share link. */
+  pendingShare: TownState | null;
+  /** The town already saved in this browser, if any. */
+  saved: TownState | null;
 }
 
 export function loadInitialTown(): InitialTown {
   if (typeof window === 'undefined') {
-    return { state: emptyState(), source: 'fresh', notice: null };
+    return { state: emptyState(), source: 'fresh', notice: null, pendingShare: null, saved: null };
   }
+  const saved = loadStoredState();
   const token = readShareToken(window.location.hash);
   if (token) {
     const shared = decodeState(token);
     if (shared) {
-      saveStoredState(shared);
+      // Show the shared town but save nothing yet: the visitor chooses first.
       return {
         state: shared,
         source: 'shared',
-        notice: 'You opened a shared copy of Sikkel. Its ledger is now in this browser too.',
+        notice: null,
+        pendingShare: shared,
+        saved,
       };
     }
-    const fallback = loadStoredState() ?? emptyState();
+    const fallback = saved ?? emptyState();
     return {
       state: fallback,
       source: fallback.editions.length > 0 ? 'saved' : 'fresh',
       notice: "That share link was damaged, so Sikkel opened this browser's own copy instead.",
+      pendingShare: null,
+      saved,
     };
   }
-  const stored = loadStoredState();
-  if (stored) return { state: stored, source: 'saved', notice: null };
-  return { state: emptyState(), source: 'fresh', notice: null };
+  if (saved) return { state: saved, source: 'saved', notice: null, pendingShare: null, saved };
+  return { state: emptyState(), source: 'fresh', notice: null, pendingShare: null, saved: null };
 }
 
 export function inviteText(state: TownState, url: string): string {
