@@ -105,6 +105,10 @@ export function loadInitialTown(): InitialTown {
   if (token) {
     const shared = decodeState(token);
     if (shared) {
+      // The address keeps this browser's own town, so a reload must not ask again.
+      if (saved && JSON.stringify(saved) === JSON.stringify(shared)) {
+        return { state: saved, source: 'saved', notice: null, pendingShare: null, saved };
+      }
       // Show the shared town but save nothing yet: the visitor chooses first.
       return {
         state: shared,

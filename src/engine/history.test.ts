@@ -97,6 +97,16 @@ describe('opening a shared town', () => {
     expect(win.store.get(STORAGE_KEY)).toBe(JSON.stringify(own));
   });
 
+  it('skips the question when the link holds the town already saved here', () => {
+    const own = specimenState();
+    const win = fakeWindow(`#s=${encodeState(own)}`, { [STORAGE_KEY]: JSON.stringify(own) });
+    vi.stubGlobal('window', win);
+    const town = loadInitialTown();
+    expect(town.pendingShare).toBeNull();
+    expect(town.source).toBe('saved');
+    expect(town.state).toEqual(own);
+  });
+
   it('saves nothing when the browser has no town yet', () => {
     const shared = specimenState();
     const win = fakeWindow(`#s=${encodeState(shared)}`);
