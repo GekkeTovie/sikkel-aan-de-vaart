@@ -1,0 +1,30 @@
+name: Sync from work branch
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/checkout@v4
+        with:
+          repository: GekkeTovie/Pollinations
+          ref: freebuff/a8d5c0ee74306d73dba6cb64
+          path: work
+      - name: Copy the two changed files into this repo
+        run: |
+          cp work/code-quests/24048/files/src/engine/history.ts src/engine/history.ts
+          cp work/code-quests/24048/files/src/engine/history.test.ts src/engine/history.test.ts
+          git config user.name GekkeTovie
+          git config user.email GekkeTovie@users.noreply.github.com
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to sync"
+          else
+            git commit -m "Skip the friend question when the link holds the saved town"
+            git push
+          fi
